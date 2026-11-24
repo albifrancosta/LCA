@@ -2,7 +2,8 @@
 
 Subcomandos:
   transcrever  video -o transcript.json            fala -> palavras com tempo (+ frases.txt para leitura)
-  limpar       video transcript.json -o limpo.mp4   tira silêncios, vícios ("éé", "hum") e gaguejos
+  limpar       video transcript.json -o limpo.mp4   tira silêncios, vícios ("éé", "hum") e gaguejos [--zoom-alternado]
+  voz          video -o voz.mp4                     limpa a voz de gravação crua (grave, chiado, compressão, -14 LUFS)
   legendar     video transcript.json -o leg.mp4     legenda animada palavra a palavra (+ título de gancho)
   reformatar   video -o final.mp4 --formato 9:16    enquadra (blur/crop), normaliza volume, exporta
   cortes       video transcript.json cortes.json -d pasta   vários Reels/Shorts de um vídeo longo
@@ -149,18 +150,51 @@ def remapear(ws, segs):
     return out
 
 
+def filtro_cortes(segs, info, z=None):
+    """Junta os trechos mantidos por trim/concat (preciso no quadro, áudio cortado junto, sem -c copy).
+    z (ex.: 1.06) = jump cut com zoom leve nos trechos ímpares, para o corte não parecer 'pulo' em câmera parada."""
+    W, H = info["w"] - info["w"] % 2, info["h"] - info["h"] % 2
+    partes, rot = [], []
+    for i, (s, e) in enumerate(segs):
+        zoom = (f",scale=trunc(iw*{z}/2)*2:trunc(ih*{z}/2)*2,crop={W}:{H}" if z and i % 2 else f",crop={W}:{H}")
+        partes.append(f"[0:v]trim=start={s:.3f}:end={e:.3f},setpts=PTS-STARTPTS{zoom},setsar=1[v{i}]")
+        rot.append(f"[v{i}]")
+        if info["audio"]:
+            partes.append(f"[0:a]atrim=start={s:.3f}:end={e:.3f},asetpts=PTS-STARTPTS[a{i}]")
+            rot.append(f"[a{i}]")
+    n, tem_a = len(segs), 1 if info["audio"] else 0
+    partes.append("".join(rot) + f"concat=n={n}:v=1:a={tem_a}[v]" + ("[a]" if tem_a else ""))
+    return ";".join(partes), ["-map", "[v]"] + (["-map", "[a]"] if tem_a else [])
+
+
+# ---------------------------------------------------------------- voz (gravação crua)
+INTENSIDADE_RUIDO = {"leve": -20, "normal": -25, "forte": -30}
+
+
+def voz(a):
+    """Limpa a voz de gravação de celular/microfone simples: corta grave (ar-condicionado, vento, batida na mesa),
+    reduz chiado, comprime a fala e normaliza para as redes. O vídeo é copiado sem recodificar."""
+    info = probe(a.video)
+    if not info["audio"]:
+        raise SystemExit("o vídeo não tem áudio")
+    cadeia = [f"highpass=f={a.corte_grave}"]
+    if a.ruido != "nenhum":
+        cadeia.append(f"afftdn=nf={INTENSIDADE_RUIDO[a.ruido]}")
+    cadeia += ["acompressor=threshold=-18dB:ratio=3:attack=10:release=100", f"loudnorm=I={a.lufs}:TP=-1.5:LRA=11"]
+    run(["ffmpeg", "-y", "-hide_banner", "-i", str(a.video), "-map", "0:v:0", "-map", "0:a:0", "-af", ",".join(cadeia),
+         "-c:v", "copy", *enc_audio(), str(a.out)])
+    print(f"{a.out}: voz tratada ({', '.join(c.split('=')[0] for c in cadeia)}) · {a.lufs} LUFS · vídeo copiado sem recodificar")
+
+
 def limpar(a):
     info = probe(a.video)
     ws = ler_palavras(a.transcript)
     segs, keep, rem = intervalos_mantidos(ws, info["dur"], a.max_pausa, a.margem, not a.manter_vicios)
     if not segs:
         raise SystemExit("nenhuma fala encontrada para manter")
-    expr = "+".join(f"between(t,{s:.3f},{e:.3f})" for s, e in segs)
-    filtros = f"[0:v]select='{expr}',setpts=N/FRAME_RATE/TB[v]"
-    mapas = ["-map", "[v]"]
-    if info["audio"]:
-        filtros += f";[0:a]aselect='{expr}',asetpts=N/SR/TB[a]"
-        mapas += ["-map", "[a]"]
+    # 2026-11-23: CORRIGIDO — o caminho antigo (select/aselect com between) cortava o vídeo e deixava o áudio inteiro
+    # (dessincronia). Agora sempre trim/concat por trecho, vídeo e áudio juntos; zoom alternado é opcional.
+    filtros, mapas = filtro_cortes(segs, info, a.zoom_alternado)
     script = Path(a.out).with_suffix(".filtro.txt")
     script.write_text(filtros, encoding="utf-8")
     run(["ffmpeg", "-y", "-hide_banner", "-i", str(a.video), "-filter_complex_script", str(script), *mapas,
@@ -170,7 +204,8 @@ def limpar(a):
     salvar_palavras(remapear(keep, segs), tpath)
     depois = sum(e - s for s, e in segs)
     rel = {"manter": [[round(s, 3), round(e, 3)] for s, e in segs], "removidos": rem,
-           "duracao_antes": round(info["dur"], 2), "duracao_depois": round(depois, 2)}
+           "duracao_antes": round(info["dur"], 2), "duracao_depois": round(depois, 2),
+           "zoom_alternado": a.zoom_alternado or None}
     Path(a.out).with_suffix(".limpeza.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{a.out}: {info['dur']:.1f}s -> {depois:.1f}s · pausas cortadas {rem['pausas']} · "
           f"vícios {len(rem['vicios'])} · gaguejos {len(rem['repeticoes'])}")
@@ -354,7 +389,18 @@ def main():
     p.add_argument("--max-pausa", type=float, default=0.35, help="pausas maiores que isso são cortadas (s)")
     p.add_argument("--margem", type=float, default=0.08, help="folga antes/depois de cada palavra (s)")
     p.add_argument("--manter-vicios", action="store_true")
+    p.add_argument("--zoom-alternado", type=float, nargs="?", const=1.06, default=None,
+                   help="jump cut: trechos alternados com zoom leve (padrão 1.06) — para câmera parada")
     p.set_defaults(f=limpar)
+
+    p = sub.add_parser("voz", help="limpa a voz de gravação crua (grave, chiado, compressão, -14 LUFS)")
+    p.add_argument("video")
+    p.add_argument("-o", "--out", required=True)
+    p.add_argument("--ruido", default="normal", choices=["nenhum", *INTENSIDADE_RUIDO], help="redução de chiado")
+    p.add_argument("--corte-grave", type=int, default=80, help="Hz; sobe para 100–120 se tiver vento/zumbido forte")
+    p.add_argument("--lufs", type=float, default=-14.0)
+    p.set_defaults(f=voz)
+
 
     p = sub.add_parser("legendar")
     p.add_argument("video")

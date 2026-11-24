@@ -31,6 +31,18 @@ $PY $ED limpar video.mp4 transcript.json -o limpo.mp4
 - Ritmo mais calmo (aula, depoimento): `--max-pausa 0.6`. Ritmo de Reels: `0.25–0.35`.
 - Trechos ruins inteiros (erro, take repetido): leia `transcript-frases.txt`, apague as palavras desse trecho do `transcript.json` e rode `limpar` — o que não está no transcript sai do vídeo.
 - Confira: extraia frames/assista ao começo, a um corte do meio e ao fim. Corte "comendo" sílaba → aumente `--margem` (padrão 0,08).
+- **Câmera parada** (fala para a câmera no tripé): `--zoom-alternado` (padrão 1.06; `--zoom-alternado 1.08` para mais) — os trechos alternados entram com zoom leve e o corte deixa de parecer "pulo".
+- 2026-11-23: `limpar` corrigido — antes cortava só a imagem e deixava o áudio inteiro (dessincronia). Vídeos limpos antes dessa data com `editor.py limpar` precisam ser refeitos.
+
+## 1b. Voz de gravação crua (celular, microfone simples)
+
+```bash
+$PY $ED voz bruto.mp4 -o voz.mp4 [--ruido leve|normal|forte|nenhum] [--corte-grave 80]
+```
+- Corta grave (ar-condicionado, vento, batida na mesa), reduz chiado, comprime a fala e normaliza para −14 LUFS. O vídeo é copiado sem recodificar.
+- Rode **antes** de `transcrever` (o whisper acerta mais com a voz limpa). Voz "robotizada" → `--ruido leve`; zumbido forte → `--corte-grave 110`.
+- Não use em narração de TTS nem em áudio já mixado com trilha (para isso existe `mixar_comercial.py`).
+
 
 ## 2. Legendas automáticas
 
