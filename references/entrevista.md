@@ -35,6 +35,34 @@ Toda pergunta de ferramenta mostra a etiqueta **💰 pago (com valor)** ou **�
 | Ficha / grade 3×3 (P18f) | ficha do personagem em várias vistas · 9 ângulos do mesmo momento numa imagem | 💰 ~US$ 0,05 cada (grade = 9 ângulos pelo preço de 1) |
 | Motion control (P18d) | trocar o personagem de um vídeo seu · copiar o seu movimento para um personagem | 💰 US$ 0,07–0,112 por segundo (5 s ≈ US$ 0,35–0,56) — tabela com `motion_control.py --custos` |
 
+## Regra fixa (pedido do usuário, 2026-11-24)
+**Toda produção começa pela entrevista, sem exceção** — inclusive quando o pedido vem com /goal, "faz sem minha supervisão",
+um link de notícia ou "faça um vídeo de 120 s". O pedido inicial responde só parte das perguntas: use-o como recomendação
+e pergunte o resto, uma pergunta por mensagem. Os campos obrigatórios estão em `scripts/briefing.py` (`briefing.py modelo
+<projeto> --tipo …`); sem `briefing.py aprovar --frase "…"` (frase do usuário) a voz, a montagem, a mixagem, o orquestrador e
+a bíblia visual **se recusam a rodar**. Só pula se o usuário escrever que dispensa a entrevista → `briefing.py dispensar
+--frase "…"` com as palavras dele. A amostra (Rodada 5, pasta `amostra/`) fica liberada porque faz parte da entrevista.
+
+### Rodada 0 — formato do vídeo (sempre, antes do conteúdo)
+Cada item vira um campo do briefing. Mostre a recomendação e o custo de cada opção.
+- **modo**: comercial · história em 2ª pessoa · notícia · tutorial/demonstração · edição de vídeo gravado.
+- **plataforma + proporcao + duracao_s**: Reels/TikTok/Shorts 9:16 · YouTube 16:9 · feed 1:1 ou 4:5 · número exato de segundos.
+- **estilo_visual**: motion graphics · ilustração 2D · fotos reais · gravação de tela · híbrido (ver P12).
+- **imagens** (de onde vêm): geradas por IA 💰 · fotos reais com licença livre (Commons/Pexels/Pixabay) 🆓 · prints do sistema 🆓 ·
+  filmes de arquivo de domínio público 🆓 · cortes de vídeos do YouTube **só com licença Creative Commons ou do próprio usuário** 🆓.
+  Pessoa real: só foto com licença livre e crédito — nunca rosto gerado por IA.
+- **voz**: Gemini (tom único de locução, ver memória) · VoiceStudio (voz do usuário) · sem narração.
+- **trilha**: sintetizada · Pixabay · IA paga · nenhuma. **legenda**: palavra a palavra · simples · nenhuma.
+- **gancho** e **cta**: como abre e como termina.
+- **orcamento_usd**: teto de gasto pago (0 = só grátis).
+
+### Ramo NOTÍCIA (modo notícia — link de matéria)
+1. **Ângulo**: o que da notícia vira gancho? (frase do personagem · número · curiosidade) → recomende 2–3.
+2. **Tom**: informativo neutro · comentado/opinião (quem opina é a marca do usuário, nunca o veículo).
+3. **Fatos**: só o que a matéria diz (`NOTICIA.md` com resumo próprio + fonte); 1 citação curta atribuída no máximo.
+4. **Imagens**: pessoas e lugares reais com licença livre e crédito (`buscar_arquivo.py`), mapa/ícones próprios; nada do veículo.
+5. **Crédito**: "Fonte: veículo · data" na tela e na descrição. **CTA** típico: pergunta para comentar.
+
 ## Árvore de decisões de um vídeo
 
 ### Rodada 1 — sem pré-requisitos
@@ -115,6 +143,11 @@ Antes de produzir o vídeo inteiro, faça uma **amostra de 5–8 s do gancho** c
 Só depois do "aprovado" na amostra o briefing vale e começa o vídeo completo. Mudanças pedidas na amostra voltam para as respostas da entrevista.
 
 ## Saída: `<projeto>/BRIEFING.md`
+
+Crie com `python scripts/briefing.py modelo <projeto> --tipo comercial|historia|noticia|edicao` e preencha a tabela com as
+respostas (nenhum campo pode ficar com "?"). Mostre o briefing no chat; com o "aprovado" do usuário rode
+`python scripts/briefing.py aprovar <projeto> --frase "<palavras dele>"`. `briefing.py checar <projeto>` diz o que falta.
+Abaixo da tabela, os detalhes livres:
 
 ```markdown
 # Briefing — <título> (<data>)

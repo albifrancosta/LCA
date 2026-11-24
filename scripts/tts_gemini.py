@@ -400,6 +400,9 @@ def main():
     ap.add_argument("--limpar", nargs="+", help="só corta o estouro final de WAVs já gerados (sobrescreve)")
     ap.add_argument("-o", "--saida")
     a = ap.parse_args()
+    if a.falas and a.saida:  # regra do usuário: entrevista antes de produzir (frase avulsa --texto fica livre p/ amostra)
+        import briefing
+        briefing.exigir(os.path.abspath(a.saida), "narração")
     if a.tons:
         for nome, (voz, est) in TONS.items():
             print(f"{nome:14} voz {voz:7}  {est}")

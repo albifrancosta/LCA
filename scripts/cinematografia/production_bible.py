@@ -371,6 +371,9 @@ def main():
     s = sub.add_parser("referencia"); s.add_argument("entidade"); s.add_argument("vista"); s.add_argument("arquivo")
     s = sub.add_parser("aprovar"); s.add_argument("--nota", required=True); s.add_argument("--modo", choices=MODOS)
     a = ap.parse_args()
+    if a.cmd == "construir":  # regra do usuário: entrevista antes de produzir
+        import briefing
+        briefing.exigir(os.path.abspath(a.projeto), "bíblia visual")
     base = os.path.abspath(a.projeto)
     if a.cmd == "construir":
         b = construir(base, a.entrada, a.modo)

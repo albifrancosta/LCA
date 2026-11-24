@@ -254,6 +254,8 @@ def main():
     ap.add_argument("--aceitar-sem-inspecao", action="store_true",
                     help="final de projeto antigo: exige mídia válida, mas clipe nao_verificado vira aviso")
     a = ap.parse_args()
+    import briefing  # regra do usuário: entrevista antes de produzir (amostra/ fica livre)
+    briefing.exigir(os.path.abspath(a.roteiro), "montagem")
     final = not a.preview and not a.so_voz
 
     proj = os.path.dirname(os.path.abspath(a.roteiro))

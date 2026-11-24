@@ -249,6 +249,9 @@ def main():
     s = sub.add_parser("biblia", help="AI Film Production Bible: constrói, gera as pranchas e roda a checagem de pré-produção")
     s.add_argument("--modo", choices=["supervisionado", "automatico"]); s.add_argument("--sem-exportar", action="store_true")
     a = ap.parse_args()
+    if a.cmd in ("proximos", "biblia"):  # regra do usuário: entrevista antes de produzir
+        import briefing
+        briefing.exigir(os.path.abspath(a.projeto or os.getcwd()), "orquestrador")
     arq, d = carregar(a.projeto)
     raiz = os.path.dirname(arq)
     if a.cmd == "status":

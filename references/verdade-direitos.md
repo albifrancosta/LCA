@@ -23,6 +23,11 @@ Ideia adaptada do pacote "Heist & Dark History Studio" (2026-11-17). O texto é 
   - Wikimedia Commons (`buscar_arquivo.py fotos`): só domínio público, CC0, CC BY e CC BY-SA. O crédito aparece **na tela e na descrição**. CC BY-SA exige crédito com o nome da licença.
   - Internet Archive (`buscar_arquivo.py filmes`): `LIVRE` só para coleções curadas ou de governo (Prelinger, FedFlix, National Archives, NASA, militares). A marca de domínio público que quem enviou põe no item (`MARCADO`) **não basta**: em 2026-11-17 apareceram séries da BBC assim. `MARCADO` e `CONFERIR` só com o usuário confirmando o dono e os direitos na página do item (`--conferido`).
   - Arquivo Nacional dos EUA (catalog.archives.gov): só com o campo **Use = Unrestricted**. Baixe pelo navegador.
+  - YouTube (`buscar_youtube.py`, 2026-11-24): só vídeo com licença **Creative Commons** (o script confere o campo de licença
+    de cada vídeo e recusa o download do resto) ou do próprio usuário/autorizado por escrito (`--proprio "<frase dele>"`).
+    Licença padrão do YouTube = só referência de estilo (modo APRENDER), **nunca** trecho no nosso vídeo (direito autoral,
+    Content ID, strike). Crédito curto na tela enquanto o trecho aparece ("Vídeo: <canal> / YouTube / CC BY") e completo na
+    descrição. Pessoas que aparecem no vídeo CC continuam com direito de imagem: em anúncio, evite rosto em destaque.
 - **Nunca use:** cinejornal comercial (Pathé, Movietone, Paramount), telejornal, imagem de câmera de segurança de terceiros, vídeo de turista, vídeo ou miniatura de outro canal, arte de outra pessoa, nem qualquer coisa em que a licença esteja em dúvida.
 - **Descreva com honestidade:** um filme que ilustra a época não é "a filmagem daquela noite". Na legenda de crédito, escreva o que o arquivo é: "Filme do FBI, 1951 · Arquivo Nacional dos EUA".
 - **Recriação:** jornal, documento ou tela que você desenhou para ilustrar um fato real recebe a marca `RECRIAÇÃO` na tela.

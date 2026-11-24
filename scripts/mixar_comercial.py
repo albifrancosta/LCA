@@ -152,6 +152,8 @@ def main():
     ap.add_argument("--duracao", type=float, required=True)
     ap.add_argument("-o", "--saida", required=True)
     a = ap.parse_args()
+    import briefing  # regra do usuário: entrevista antes de produzir
+    briefing.exigir(os.path.abspath(a.saida), "mixagem")
 
     entradas, filtros, vozes, efeitos = ["-i", a.video], [], [], []
     n = 1
