@@ -25,6 +25,8 @@ PROJETOS = os.path.normcase(os.path.join(os.path.expanduser("~"), "estudio-video
 
 # campo → (pergunta curta, exemplo). Todos obrigatórios; "não se aplica" é resposta válida, vazio não.
 CAMPOS = {
+    "intuito": ("Para que é o vídeo?", "minha marca/empresa · canal dark (sem rosto, monetização/afiliado) · pessoal/outro"),
+    "canal": ("Perfil do canal (só canal dark)?", "slug do canal.py (ex.: casa-segura) · não se aplica"),
     "objetivo": ("O que a pessoa deve fazer depois de assistir?", "pedir demonstração / comentar / seguir"),
     "publico": ("Para quem é o vídeo?", "donos de oficina; torcedores do Palmeiras"),
     "modo": ("Que tipo de vídeo?", "comercial · história · notícia · tutorial · edição de vídeo gravado"),
@@ -41,6 +43,7 @@ CAMPOS = {
     "fonte_conteudo": ("De onde vem o conteúdo?", "link da notícia · código do sistema · briefing do cliente · vídeo bruto"),
     "orcamento_usd": ("Quanto pode gastar com geração paga?", "0 · 0,15 · 3"),
 }
+NOVOS = {"intuito", "canal"}  # campos de 2026-12-01: obrigatórios só em briefing criado com eles
 RX_LINHA = re.compile(r"^\|\s*([a-z_]+)\s*\|\s*(.*?)\s*\|\s*$")
 
 
@@ -79,7 +82,10 @@ def pendencias(d):
     if d.get("_dispensa"):
         return []
     falta = [f"campo '{c}' sem resposta — {CAMPOS[c][0]}" for c in CAMPOS
-             if not (d.get(c) or "").strip() or (d.get(c) or "").strip().startswith("?")]
+             if not (c in NOVOS and c not in d)  # briefing antigo (sem a linha) continua válido
+             and (not (d.get(c) or "").strip() or (d.get(c) or "").strip().startswith("?"))]
+    if "dark" in (d.get("intuito") or "").lower() and (d.get("canal") or "").strip().lower() in ("", "não se aplica", "nao se aplica"):
+        falta.append("campo 'canal' — canal dark precisa do perfil (`canal.py modelo <slug>` no Ramo CANAL DARK da entrevista)")
     if not d.get("_aprovado"):
         falta.append("sem aprovação do usuário — mostre o briefing no chat e registre com `briefing.py aprovar --frase \"…\"`")
     return falta

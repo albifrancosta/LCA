@@ -86,6 +86,14 @@ CHAVES = {
         "sem_ela": "funciona sem token, com menos clipes por dia",
         "teste": None,
     },
+    "UPLOAD_POST_API_KEY": {
+        "nome": "Upload-Post", "custo": "gratis_com_limite",
+        "libera": "publicar e agendar sozinho no YouTube, Instagram, TikTok e Facebook (canal dark) — scripts/publicar.py",
+        "criar": "https://app.upload-post.com  (conta → API Keys; conecte as redes no painel deles)",
+        "preco": "plano grátis: 10 envios/mês, 2 perfis, sem TikTok; Basic ~US$ 16–24/mês ilimitado",
+        "sem_ela": "envio oficial ao YouTube (publicar.py youtube conectar) ou postar à mão com o KIT.md",
+        "teste": None,
+    },
 }
 ROTULO = {"gratis": "grátis", "gratis_com_limite": "grátis com limite", "pago": "PAGO"}
 _carregado = False

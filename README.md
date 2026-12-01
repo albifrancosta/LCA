@@ -73,6 +73,7 @@ Todo vídeo novo passa pelas mesmas etapas. Nas marcadas com ✋ o LCA **para e 
 | **História** | "uma novela de Natal com escolha A ou B no final" | episódio com personagens fixos, gancho e votação nos comentários |
 | **Editar** | "tira as pausas e coloca legenda nesse vídeo" | cortes de silêncio e vícios, legenda palavra a palavra, vários cortes, 16:9 ↔ 9:16 |
 | **Aprender** | manda um vídeo viral "pra usar de referência" | ficha com gancho, ritmo de cortes, legenda e estrutura — aplicada nos próximos; com o [rea-video](https://github.com/JuneYaooo/rea-video) instalado (opcional), diz também como cada plano foi feito (filmado, IA, código, 3D, tela) |
+| **Canal dark** | "quero um canal sem rosto com link de afiliado" | perfil do canal (identidade fixa, formatos que variam para não desmonetizar), estilos de bonequinho palito, kit com `#publi`, capa 16:9 e publicação agendada (Upload-Post ou YouTube oficial) com a sua aprovação — regras de monetização e banimento em `references/politicas-plataformas.md` |
 | **Feedback** | "teve 3 mil views e 40% de retenção" | ajusta a pontuação dos padrões que funcionaram ou não |
 
 Formatos: vertical 9:16 (padrão), 16:9, 1:1. Duração: de 15 s a alguns minutos.
@@ -162,6 +163,7 @@ Sem nenhuma chave você já tem: roteiro, storyboards, montagem e motion graphic
 | `PIXABAY_API_KEY` | Pixabay | grátis | busca de vídeos de banco |
 | `PEXELS_API_KEY` | Pexels | grátis | busca de vídeos de banco |
 | `HF_TOKEN` | Hugging Face | grátis | mais clipes grátis por dia |
+| `UPLOAD_POST_API_KEY` | Upload-Post | grátis com limite | publicar e agendar no YouTube, Instagram, TikTok e Facebook |
 
 **Configure fora do chat — nunca cole uma chave na conversa** (o que você digita no chat fica no histórico):
 

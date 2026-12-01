@@ -146,8 +146,31 @@ ESTILOS = {
         evitar="glamour lighting, cartoon, celebrity likeness", bom="histórias reais (reencenadas), institucional, caso de cliente",
         anima="zoom lento (efeito Ken Burns) + poucos clipes", custo="imagem US$ 0,05 · clipe opcional", ref="documentários",
         generos=["institucional", "drama"]),
+    # Bonequinho palito (2026-12-01) — inspirados nos estilos da skill directing-stickman-videos (MIT, instalada em
+    # ~/.claude/skills/directing-stickman-videos). Bom para canal dark explicativo: identidade forte, barato, série longa.
+    # Código grátis = Code Engine (B) da skill ou Remotion; IA = imagem-chave + clipe (Model Engine A).
+    "palito-classico": dict(tecnica="2d-digital", nome_en="a minimalist stick figure explainer drawing", nome="Bonequinho palito clássico",
+        prompt="minimalist stick figure explainer, hollow circle head, single-line black body and limbs, pure white canvas, clean monochrome lines, at most three saturated accent colors highlighting the key object",
+        evitar="3D, shading, realistic anatomy, detailed faces, clutter, text", bom="explicações rápidas, erros comuns, conceitos, listas",
+        anima="código grátis (Remotion / Code Engine) — traço entrando, setas, destaque em cor", custo="🆓 em código · imagem IA opcional US$ 0,05",
+        ref="vídeos explicativos de bonequinho palito", generos=["canal-dark", "explicativo", "tutorial", "curto"]),
+    "palito-tech": dict(tecnica="2d-digital", nome_en="a clean tech studio stick figure illustration", nome="Bonequinho palito tech (estúdio claro)",
+        prompt="clean 2D stick figure character with a simple colored cap and t-shirt, black stick limbs, bright white high-key studio with a faint light-gray perspective grid, glowing cyan glass UI panels and device icons",
+        evitar="3D render, photo, clutter, brand logos, readable text on screens", bom="tecnologia, casa inteligente, apps, ferramentas de IA, tutoriais",
+        anima="código grátis (painéis e ícones animados) + poucos clipes IA", custo="🆓 em código · imagem US$ 0,05 · clipe ~US$ 0,11–0,35",
+        ref="explicativo de tecnologia com bonequinho", generos=["canal-dark", "explicativo", "tutorial", "anuncio"]),
+    "palito-historia": dict(tecnica="2d-digital", nome_en="a cozy full-color stick figure story illustration", nome="Bonequinho palito em história (colorido)",
+        prompt="full-color 2D cartoon location with gentle atmospheric light, stick figure characters with white round filled heads, simple expressive faces and thin dark limbs, varied cinematic framing",
+        evitar="3D, photo, realistic anatomy, any existing studio's characters", bom="história curta do dia a dia, antes/depois, alerta com virada",
+        anima="imagem-chave + clipes IA nos momentos de ação; resto em zoom/camadas", custo="imagem US$ 0,05 · clipe ~US$ 0,11–0,35",
+        ref="história ilustrada com bonequinho", generos=["canal-dark", "historia", "drama", "comedia"]),
+    "palito-noir": dict(tecnica="2d-digital", nome_en="an amber noir stick figure silhouette scene", nome="Bonequinho palito noir (suspense)",
+        prompt="dark city or house interior at night with amber highlights, stick figure silhouettes, layered depth, restrained moody lighting, mystery atmosphere",
+        evitar="bright daylight, 3D, gore, realistic faces", bom="segurança, golpes, mistério, 'o que aconteceu às 3 da manhã'",
+        anima="câmera lenta + clipes IA curtos; luz piscando em código", custo="imagem US$ 0,05 · clipe ~US$ 0,11–0,35",
+        ref="suspense com silhuetas", generos=["canal-dark", "suspense", "historia"]),
 }
-APELIDOS = {"cartoon-2d": "cartoon-2d-moderno", "3d": "cartoon-3d", "ghibli": "aquarela", "realista": "live-action",
+APELIDOS = {"palito": "palito-classico", "stickman": "palito-classico", "bonequinho": "palito-classico","cartoon-2d": "cartoon-2d-moderno", "3d": "cartoon-3d", "ghibli": "aquarela", "realista": "live-action",
             "filme": "live-action", "ugc": "live-action-ugc", "massinha": "claymation", "sitcom": "cartoon-2d-sitcom"}
 
 

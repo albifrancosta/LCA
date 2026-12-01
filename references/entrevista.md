@@ -43,8 +43,12 @@ e pergunte o resto, uma pergunta por mensagem. Os campos obrigatórios estão em
 a bíblia visual **se recusam a rodar**. Só pula se o usuário escrever que dispensa a entrevista → `briefing.py dispensar
 --frase "…"` com as palavras dele. A amostra (Rodada 5, pasta `amostra/`) fica liberada porque faz parte da entrevista.
 
-### Rodada 0 — formato do vídeo (sempre, antes do conteúdo)
+### Rodada 0 — intuito e formato do vídeo (sempre, antes do conteúdo)
 Cada item vira um campo do briefing. Mostre a recomendação e o custo de cada opção.
+- **intuito** (SEMPRE a 1ª pergunta): para que é o vídeo?
+  (a) **minha marca / empresa** (anúncio, tutorial, institucional) ·
+  (b) **canal dark** — canal sem rosto para monetizar (anúncios do YouTube, Creator Rewards) e/ou **link de afiliado** ·
+  (c) pessoal / outro. → (b) abre o **Ramo CANAL DARK** abaixo antes do resto.
 - **modo**: comercial · história em 2ª pessoa · notícia · tutorial/demonstração · edição de vídeo gravado.
 - **plataforma + proporcao + duracao_s**: Reels/TikTok/Shorts 9:16 · YouTube 16:9 · feed 1:1 ou 4:5 · número exato de segundos.
 - **estilo_visual**: motion graphics · ilustração 2D · fotos reais · gravação de tela · híbrido (ver P12).
@@ -55,6 +59,25 @@ Cada item vira um campo do briefing. Mostre a recomendação e o custo de cada o
 - **trilha**: sintetizada · Pixabay · IA paga · nenhuma. **legenda**: palavra a palavra · simples · nenhuma.
 - **gancho** e **cta**: como abre e como termina.
 - **orcamento_usd**: teto de gasto pago (0 = só grátis).
+
+### Ramo CANAL DARK (intuito = canal dark)
+Antes de tudo leia `references/politicas-plataformas.md`: o canal só é monetizável se NÃO for "inautêntico"
+(produção em massa, repetitiva). O perfil do canal (`scripts/canal.py`) guarda as decisões; do 2º vídeo em diante a
+entrevista pula o que o perfil já responde (mostre o perfil como recomendação e pergunte só o que muda).
+1. **Canal novo ou existente?** `canal.py listar`. Novo → `canal.py modelo <slug> --nicho "…"`.
+2. **Nicho e público** — recomende pelo que o usuário conhece (conhecimento próprio = conteúdo com valor = menos risco).
+3. **Monetização**: anúncios (YPP: 1.000 inscritos + 4.000 h ou 10 mi de views de Shorts em 90 dias) · **afiliado**
+   (Amazon, Mercado Livre, Shopee, Hotmart, TikTok Shop — qual?) · os dois. Afiliado ⇒ `#publi` + aviso no vídeo (CONAR).
+4. **Identidade fixa da série** — estilo visual (`estilos.py listar --genero canal-dark`: bonequinho palito, motion,
+   ilustração…), voz única do canal, paleta, legenda, assinatura final. Identidade fixa + **formato variando**.
+5. **Formatos do canal** (o perfil sugere: dica/alerta, erro comum, comparativo, lista de compra, mito ou verdade,
+   história curta, passo a passo, antes/depois) e as **fórmulas de gancho**; `canal.py formato <slug>` escolhe o que não
+   repete os últimos vídeos.
+6. **Tom, CTAs e frases proibidas** do canal.
+7. **Publicação**: rota (Upload-Post · YouTube oficial · manual), plataformas, horários, no máximo 1 vídeo/dia,
+   **aprovação da semana** pelo chat antes de agendar (padrão; 100% automático só se o usuário escrever que quer).
+8. `canal.py checar <slug>` sem pendências → campo `canal` do briefing = `<slug>`. Os demais campos do vídeo
+   (formato, gancho, duração) seguem a árvore normal, com o perfil como recomendação.
 
 ### Ramo NOTÍCIA (modo notícia — link de matéria)
 1. **Ângulo**: o que da notícia vira gancho? (frase do personagem · número · curiosidade) → recomende 2–3.

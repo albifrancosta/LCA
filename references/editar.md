@@ -64,6 +64,10 @@ $PY $ED legendar limpo.mp4 limpo.transcript.json -o legendado.mp4 --titulo "Seu 
    - tem uma ideia completa e termina numa conclusão ou frase de efeito;
    - não depende de algo dito antes.
    Aplique os padrões de Gancho de `padroes.md`.
+   **Atalho (2026-12-01):** `python scripts/trechos_virais.py video.mp4 transcript.json -o cortes/ --n 5` dá nota a cada
+   trecho (Gemini; `--sem-ia` = heurística grátis), funde os sobrepostos, calcula o `x` do recorte pelo rosto e já
+   escreve `cortes/cortes.json` + `cortes/trechos.md` (nota, categoria, título, motivo). Confira a tabela com o usuário,
+   ajuste o que quiser e pule para o passo 4. Só para vídeo próprio ou licenciado.
 3. Escreva `cortes.json` (início da 1ª palavra − 0,1 s e fim da última + 0,1 s):
    ```json
    [
