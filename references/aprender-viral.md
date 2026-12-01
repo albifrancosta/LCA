@@ -26,6 +26,27 @@ npx hyperframes transcribe audio.wav --model small --language pt --json
 ```
 Outro idioma: troque `--language`; fala sobre música alta: `--model medium`. Leia o JSON que ele devolve para achar o caminho do transcript e copie para a pasta da referência como `transcript.json`.
 
+## 2b. Como foi feito, plano a plano (rea-video — grátis, local)
+
+Quando o `rea-video` estiver instalado (`python "SKILL_DIR/scripts/rea_ponte.py" onde`), rode depois da medição:
+
+```bash
+python "SKILL_DIR/scripts/rea_ponte.py" analisar "%USERPROFILE%\estudio-video\referencias\<slug>\video.mp4" --slug <slug>
+```
+
+Ele classifica cada plano (**filmado · IA · código/motion · 3D · tela gravada · foto com zoom · avatar**), mede legendas (tempo, cor, contorno, entrada), stickers e picture-in-picture, cortes × batida, separa voz / música / efeitos e escreve o pacote em `referencias/<slug>/rea/`. Leia **em camadas**: `VIDEO.md` (≈2k tokens, resolve a maioria) → `video/timeline.md` (uma linha por plano) → `video/rhythm.md`, `video/packaging.md`, `video/audio.md` só se precisar. **Nunca** leia `breakdown.json`.
+
+Depois **olhe você mesmo** os planos marcados: abra `review_tasks.json`, veja as imagens (priority=high sempre), preencha `review_answers.json` (rótulo com probabilidade, evidência, `narrative.role`, `cast`, `story`) e rode `rea_ponte.py aplicar <slug>`. Sua leitura é combinada com a do medidor, sem apagar as evidências fortes.
+
+Regras:
+- **Sem `--vlm` por padrão** (grátis; quem olha é você). `--vlm` usa o Gemini da skill, gasta cota e manda o vídeo ao Google — só com material público e se o usuário quiser.
+- O relatório sai em inglês (o rea-video só faz zh/en); a ficha continua em português.
+- A transcrição continua pelo `hyperframes transcribe` / `editor.py` (o reconhecimento de fala do rea-video não entende português).
+- **Nunca** use `remake-run`, `plan` nem capsule-cinema (pagos/refilmagem); a ponte recusa. Refazer = roteador do estúdio.
+- Sem o rea-video, siga só com o passo 2 e os seus olhos — nada quebra.
+
+O que isso dá ao estúdio: a **receita de produção** da referência. Plano de código/motion → `templates/remotion-motion`; plano de IA → `estudio-animacao` (prompt de clipe); filmado → pedir material real ao usuário; tela gravada → robô de tela. Leve para a ficha a seção **Como foi feito** (abaixo).
+
 ## 3. Assistir (você, com os olhos)
 
 Abra com Read `folha-gancho.jpg`, `folha-planos.jpg` e alguns frames. Responda:
@@ -61,6 +82,8 @@ cortes: 18 · plano médio: 1,5 s · cortes em 0–3 s: 3 · fala: 2,9 palavras/
 ## Áudio
 ## CTA
 ## Hipótese do porquê funcionou
+## Como foi feito (se rodou o rea-video)
+% por tipo de plano (filmado / IA / código / tela…) · legenda medida (cor, contorno, entrada) · cortes na batida? · voz humana ou IA · música de biblioteca ou IA · como faríamos aqui (motion grátis / clipe IA / material real)
 ## Padrões extraídos
 - P0X (novo | reforçado): …
 ```

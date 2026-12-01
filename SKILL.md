@@ -340,14 +340,21 @@ Nunca pule um ponto por conta própria; se o usuário disser "pode seguir direto
 | Narração com a voz clonada do usuário (só se ele pedir) | VoiceStudio local (`http://localhost:3900/generate`, perfil da sua voz clonada) | 3 |
 | Transcrição com tempo de cada palavra | `npx hyperframes transcribe <audio> --model small --language pt --json`, ou `editor.py transcrever` (faster-whisper local, aceita `--termos`) | 1, 3, 5 |
 | Storyboard sincronizado | `scripts/beatmap.py` | 3 |
-| **Motor de animação (padrão): Remotion** | Modelo `templates/remotion-base/` (6 tipos de cena + legenda + áudio) montado por `scripts/preparar_remotion.py`; regras em `/remotion-best-practices` | 4, 5 |
+| **Motor de animação (padrão): Remotion** | Modelo `templates/remotion-base/` (6 tipos de cena + legenda + áudio) montado por `scripts/preparar_remotion.py`; regras em `/remotion-best-practices` (roteador das skills oficiais da Remotion) | 4, 5 |
+| Legenda palavra a palavra no Remotion (tipo `Caption`, páginas estilo TikTok, destaque da palavra falada) | `/remotion-captions` — converta o transcript (`hyperframes transcribe` / `editor.py`) para `Caption[]` em vez de inventar formato | 4, 5 |
+| Conteúdo e animação de cena (molas, entradas, efeitos, texto que não estoura) | `/remotion-markup`; componentes prontos (títulos, fundos, gráficos, estilos de legenda) com `/remotion-elements` (`npx remotion elements use`) — confira licença de cada Element | 4 |
+| Render / still / exportar linha do tempo editável (OpenTimelineIO) | `/remotion-render` (use o navegador do próprio Remotion; `--concurrency` conforme a máquina) | 5 |
+| Mapa com rota animada (técnico a caminho, cidade, região) | `/remotion-maps` (além do `MapaRota` do `motion.tsx`) | 4 |
+| Ler/medir/converter mídia dentro do projeto (duração, quadros, áudio) | `/remotion-multimedia` (Mediabunny) | 4, 5 |
+| Atualizar Remotion de um projeto antigo | `/remotion-upgrade` | — |
+| **Como uma referência foi feita, plano a plano** (filmado · IA · código · 3D · tela · foto com zoom), legendas e stickers medidos, cortes × batida, voz/música/efeitos separados → pacote `VIDEO.md` em camadas | `scripts/rea_ponte.py analisar <video> --slug <s>` → olhar `review_tasks.json` → `rea_ponte.py aplicar <s>` (rea-video, Apache-2.0, ambiente próprio em `~/rea-video/.venv`; grátis sem `--vlm`; pagos recusados) — guia em `references/aprender-viral.md` §2b | 1 |
 | Motor alternativo (só se o usuário pedir) | `/hyperframes` + `npx hyperframes` | 4, 5 |
 | Imagens por IA (cenas, fundos, ilustrações, antes/depois) | **`scripts/gerar_imagem.py`** — API da OpenAI (GPT Image) com a chave do usuário em `OPENAI_API_KEY`; alternativa sem chave: `creative_generate_image` | 4 |
 | Mídia: música, SFX, ícones, logos | `/media-use` | 4 |
 | Estilos artísticos (óleo, aquarela, ukiyo-e…) | `/lemo-opuscar` — só se o usuário pedir um visual artístico | 4 |
 | Editor local (cortar, limpar, legendar, vários cortes, reformatar) | `scripts/editor.py` com `python` (faster-whisper + ffmpeg) — guia em `references/editar.md` | 5 |
 | Cortes, export, loudness, formatos | `/ffmpeg-skill` | 5 |
-| Reconstruir um vídeo quadro a quadro | `/reverse-any-video` — só se pedir para *replicar* um vídeo (plano Pro); para aprender use o modo APRENDER | — |
+| Reconstruir um vídeo quadro a quadro | `/reverse-any-video` — só se pedir para *replicar* um vídeo (plano Pro); para aprender use o modo APRENDER (com `rea_ponte.py`) | — |
 
 ---
 

@@ -33,6 +33,7 @@ model: sonnet
 - `~/.claude/skills/criador-video/scripts/montar_historia.py`, `~/.claude/skills/criador-video/scripts/preparar_remotion.py`, `~/.claude/skills/criador-video/scripts/mixar_comercial.py`, `~/.claude/skills/criador-video/scripts/som_pro.py`
 - `~/.claude/skills/criador-video/scripts/inspetor.py filme`, `~/.claude/skills/criador-video/scripts/verificar_retencao.py`, `~/.claude/skills/criador-video/scripts/storyboard.py`
 - `ffmpeg` / `ffprobe`, `npx remotion still|render`, `npx tsc`
+- Skills oficiais da Remotion (leia o `SKILL.md` em `~/.claude/skills/<nome>/` antes de usar): `remotion-best-practices` (roteador e regras), `remotion-captions` (legenda palavra a palavra no tipo `Caption`: converta o transcript, não invente formato), `remotion-markup` (animação e texto de cena), `remotion-render` (render, still, OpenTimelineIO; navegador do próprio Remotion), `remotion-multimedia` (medir/ler mídia), `remotion-maps` (mapa com rota), `remotion-elements` (componentes prontos — só com licença conferida)
 
 ## Entrega
 - MP4 versionado em `entrega/` + folha de quadros + medições (duração, LUFS, margem voz × trilha) + lista dos ajustes feitos por conta própria

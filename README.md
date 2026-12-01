@@ -72,7 +72,7 @@ Todo vídeo novo passa pelas mesmas etapas. Nas marcadas com ✋ o LCA **para e 
 | **Comercial** | "anúncio de 30 s do meu produto" | estrutura dor → virada → solução → chamada, com cenas e falas no tempo |
 | **História** | "uma novela de Natal com escolha A ou B no final" | episódio com personagens fixos, gancho e votação nos comentários |
 | **Editar** | "tira as pausas e coloca legenda nesse vídeo" | cortes de silêncio e vícios, legenda palavra a palavra, vários cortes, 16:9 ↔ 9:16 |
-| **Aprender** | manda um vídeo viral "pra usar de referência" | ficha com gancho, ritmo de cortes, legenda e estrutura — aplicada nos próximos |
+| **Aprender** | manda um vídeo viral "pra usar de referência" | ficha com gancho, ritmo de cortes, legenda e estrutura — aplicada nos próximos; com o [rea-video](https://github.com/JuneYaooo/rea-video) instalado (opcional), diz também como cada plano foi feito (filmado, IA, código, 3D, tela) |
 | **Feedback** | "teve 3 mil views e 40% de retenção" | ajusta a pontuação dos padrões que funcionaram ou não |
 
 Formatos: vertical 9:16 (padrão), 16:9, 1:1. Duração: de 15 s a alguns minutos.
