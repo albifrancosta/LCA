@@ -180,6 +180,14 @@ def main():
         md += ["## Abertura B (teste do gancho)", "",
                "`video-B.mp4`: publique 3–7 dias depois com a mesma legenda, ou use o teste A/B do Reels se disponível.",
                "Compare a **retenção em 3 s** das duas em `metricas.py`.", ""]
+    md += ["## Políticas antes de postar (monetização e banimento)", "",
+           "- [ ] Original ou licenciado **transformado**; diferente dos últimos 5 vídeos do canal",
+           "- [ ] Título e capa mostram o que o vídeo entrega (sem isca enganosa)",
+           "- [ ] Pessoa/lugar/evento **realista** feito por IA → marcar o rótulo de IA ao postar",
+           "- [ ] Música com licença conferida; nenhuma marca d'água de outro app",
+           "- [ ] Link de afiliado ou cupom → `#publi` no começo da legenda/descrição + aviso no vídeo",
+           "- [ ] Sem promessa de resultado, preço fixo ou depoimento inventado",
+           "Regras completas: `references/politicas-plataformas.md`.", ""]
     md += ["## Depois de 48 h e de 7 dias", "",
            "Anote os números com `python scripts/metricas.py` (views, retenção 3 s, % assistido, compartilhamentos, comentários) — ele atualiza a pontuação dos padrões usados.", ""]
     if tx is MODELO:
