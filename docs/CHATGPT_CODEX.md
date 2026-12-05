@@ -13,7 +13,7 @@ A geração e a edição acontecem no ambiente que tem acesso ao checkout e ao t
    ```
 2. Abra a pasta `LCA` no Codex. A skill fica em `.agents/skills/criador-video/SKILL.md`; peça, por exemplo:
    ```
-   @criador-video faça um Reels vertical de 30 segundos apresentando minha empresa
+   $criador-video faça um Reels vertical de 30 segundos apresentando minha empresa
    ```
 3. Instale os requisitos descritos no README principal: Python 3.11+, ffmpeg e Node.js 18+. Instale também as dependências do projeto/template que será usado.
 4. No terminal do projeto, rode `python scripts/chaves.py status` para ver quais recursos já estão disponíveis. Configure qualquer chave somente no seu terminal usando o procedimento do README; nunca a cole no chat.
