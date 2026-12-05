@@ -12,7 +12,7 @@ Tell it the video you want — *"a 30-second ad for my store"*, *"a Christmas vi
 
 You don't need to know how to make videos. You approve; LCA does the rest.
 
-> ⚠️ **Language note:** LCA is **Portuguese-first**. The skill's instructions, agents, guides and script messages are in Brazilian Portuguese, and it talks to you in Portuguese by default. Narration can be generated in other languages on request. Translations and contributions are welcome.
+> ⚠️ **Language note:** LCA is **Portuguese-first**. Its instructions, guides and script messages are in Brazilian Portuguese, and it talks to you in Portuguese by default in both Claude Code and Codex. Narration can be generated in other languages on request. Translations and contributions are welcome.
 
 ---
 
