@@ -34,6 +34,7 @@ Use os recursos do repositório LCA para conduzir o vídeo do briefing ao arquiv
 
 - Em Codex com o checkout local aberto e terminal disponível, execute scripts e renders no repositório do usuário.
 - Se houver apenas acesso ao GitHub ou conversa sem shell/arquivos locais, use o conteúdo do repositório para planejar e escrever prompts; explique que a execução e o MP4 precisam ser feitos num ambiente local com Python, ffmpeg, Node.js e dependências do template instalados.
-- Trabalhe como um único Diretor Geral. Os arquivos `agentes/estudio-*.md` podem servir como checklists; não use sintaxe ou ferramentas exclusivas do Claude Code nem presuma que os agentes do Claude estão instalados.
+- Trabalhe como um único Diretor Geral. Os arquivos `agentes/estudio-*.md` podem servir como checklists; não use sintaxe ou ferramentas exclusivas do Claude Code nem presuma que os agentes do Claude estão instalados. Não rode `scripts/instalar_agentes.py` no Codex: esse instalador grava no perfil do Claude.
+- No manual principal, referências a Claude, visão nativa do Claude ou Watch MCP descrevem capacidades daquele ambiente. Use apenas ferramentas de visão e execução realmente disponíveis na sessão atual. Se não puder inspecionar uma imagem, clipe ou áudio, marque a verificação como `nao_verificado`; não aprove uma tomada por inferência nem afirme que assistiu ao vídeo.
 
 Para o fluxo completo, as regras específicas e os comandos atuais, consulte o `SKILL.md` da raiz e as referências relevantes antes de cada etapa.
