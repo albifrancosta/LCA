@@ -4,13 +4,15 @@
 
 [![testes](https://github.com/albifrancosta/LCA/actions/workflows/testes.yml/badge.svg)](https://github.com/albifrancosta/LCA/actions/workflows/testes.yml)
 
-**An AI video studio inside Claude Code.**
+**An AI video studio for Claude Code and Codex.**
+
+> To use LCA in ChatGPT with local execution, open the checkout in Codex and invoke `$criador-video`. Guide: [docs/CHATGPT_CODEX.md](docs/CHATGPT_CODEX.md).
 
 Tell it the video you want — *"a 30-second ad for my store"*, *"a Christmas video thanking our customers"*, *"cut the pauses out of this video and add captions"* — and LCA does the work of a whole production company: it interviews you, writes the script, draws the storyboard, directs the images and the animation, records the narration, picks the music, edits everything in Remotion, checks the result and delivers an MP4 ready for Reels, TikTok, Shorts or YouTube.
 
 You don't need to know how to make videos. You approve; LCA does the rest.
 
-> ⚠️ **Language note:** LCA is **Portuguese-first**. The skill's instructions, agents, guides and script messages are in Brazilian Portuguese, and it talks to you in Portuguese by default. Narration can be generated in other languages on request. Translations and contributions are welcome.
+> ⚠️ **Language note:** LCA is **Portuguese-first**. Its instructions, guides and script messages are in Brazilian Portuguese, and it talks to you in Portuguese by default in both Claude Code and Codex. Narration can be generated in other languages on request. Translations and contributions are welcome.
 
 ---
 

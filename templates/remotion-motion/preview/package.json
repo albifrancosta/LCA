@@ -1,0 +1,17 @@
+{
+  "name": "lca-motion-preview",
+  "private": true,
+  "scripts": {
+    "render": "remotion render LcaMotion10s out/lca-motion-10s.mp4 --codec=h264"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.540",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.540"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

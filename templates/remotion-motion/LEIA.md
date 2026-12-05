@@ -43,3 +43,52 @@ const G = gruposDe(FALAS);
 // <Legenda grupos={G} />
 ```
 Peças: `criarTempos` (p, fala, naBatida), `Cena`, `Ilustracao`, `Hora`, `Celular`, `Bolha`, `Toque`, `IconeRamo`, `CartoesUmPorVez`, `Virada`, `Robo`, `Assinatura`, `gruposDe` + `Legenda`.
+
+
+## Catálogo de 15 estilos
+
+O arquivo `estilos15.tsx` traz 15 estilos originais em cinco famílias e um componente reutilizável. Cada preset inclui uma descrição e um prompt-base em português; os componentes vetoriais são renderizados em Remotion sem imagem ou API externa.
+
+| ID | Estilo |
+|---|---|
+| `impacto-tipografico` | Palavras entram em sequência com impacto elástico |
+| `maquina-de-escrever` | Texto revelado caractere a caractere |
+| `palavra-destacada` | Palavra ativa acompanha o ritmo |
+| `grade-swiss` | Cartaz editorial com grade rígida |
+| `capa-editorial` | Título serifado em composição de revista |
+| `editorial-dividido` | Tela editorial assimétrica |
+| `planta-tecnica` | Linhas de diagrama técnico se desenham |
+| `rota-desenhada` | Rota vetorial com marcador em movimento |
+| `rede-de-nos` | Nós e conexões aparecem em sequência |
+| `painel-neon` | Painel de indicadores com barras |
+| `terminal-digital` | Linhas de terminal reveladas em sequência |
+| `espectro-sonoro` | Barras de espectro pulsando |
+| `colagem-de-papel` | Recortes vetoriais em camadas |
+| `explosao-comic` | Explosão gráfica estilo quadrinhos |
+| `cartoes-em-camadas` | Cartões deslizam e se empilham |
+
+Exemplo, com tempos absolutos em segundos:
+
+```tsx
+import { MotionStyleFrame } from "./estilos15";
+
+<MotionStyleFrame
+  id="rota-desenhada"
+  inicio={4}
+  fim={8}
+  titulo="Do ponto A ao ponto B"
+  apoio="O trajeto aparece em movimento"
+/>
+```
+
+## Renderizar a amostra de 10 segundos
+
+A composição usa cinco estilos, dois segundos por estilo, em 720×1280 a 30 fps:
+
+```bash
+cd templates/remotion-motion/preview
+npm install
+npm run render
+```
+
+O MP4 é salvo em `preview/out/lca-motion-10s.mp4`. O workflow `motion-preview` também renderiza essa composição em PRs que alteram o template e publica o MP4 como artefato temporário por sete dias.
