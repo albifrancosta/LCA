@@ -6,7 +6,7 @@
 
 **An AI video studio for Claude Code and Codex.**
 
-> To use LCA in ChatGPT with local execution, open the checkout in Codex and invoke `@criador-video`. Guide: [docs/CHATGPT_CODEX.md](docs/CHATGPT_CODEX.md).
+> To use LCA in ChatGPT with local execution, open the checkout in Codex and invoke `$criador-video`. Guide: [docs/CHATGPT_CODEX.md](docs/CHATGPT_CODEX.md).
 
 Tell it the video you want — *"a 30-second ad for my store"*, *"a Christmas video thanking our customers"*, *"cut the pauses out of this video and add captions"* — and LCA does the work of a whole production company: it interviews you, writes the script, draws the storyboard, directs the images and the animation, records the narration, picks the music, edits everything in Remotion, checks the result and delivers an MP4 ready for Reels, TikTok, Shorts or YouTube.
 
