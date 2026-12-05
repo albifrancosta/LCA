@@ -6,7 +6,7 @@
 
 **Um estúdio de vídeo com IA para Claude Code e Codex, em português.**
 
-> Para usar no ChatGPT com execução local, abra o checkout no Codex e invoque `@criador-video`. Guia: [docs/CHATGPT_CODEX.md](docs/CHATGPT_CODEX.md).
+> Para usar no ChatGPT com execução local, abra o checkout no Codex e invoque `$criador-video`. Guia: [docs/CHATGPT_CODEX.md](docs/CHATGPT_CODEX.md).
 
 Você diz o vídeo que quer — *"um comercial de 30 segundos para a minha loja"*, *"um vídeo de Natal agradecendo os clientes"*, *"corta as pausas desse vídeo e coloca legenda"* — e o LCA faz o trabalho de uma produtora inteira: entrevista você, escreve o roteiro, desenha o storyboard, dirige as imagens e as animações, grava a narração, escolhe a trilha, monta no Remotion, confere tudo e entrega o MP4 pronto para Reels, TikTok, Shorts ou YouTube.
 
